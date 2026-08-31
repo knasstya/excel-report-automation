@@ -1,8 +1,8 @@
 # Excel Sales Report Automation
 
-A Python automation tool that processes monthly Excel sales files, validates the data, calculates revenue, creates business summaries, and exports a formatted Excel report.
+A small Python automation tool that turns multiple monthly Excel sales files into one consistent management report.
 
-The project is designed around a common freelance/business automation task: receiving multiple Excel files with the same structure and turning them into one consistent management report.
+The project is designed around a practical business automation scenario: a client provides several Excel workbooks with the same structure, and the program validates, combines, calculates, summarizes, and exports the data automatically.
 
 ## What It Does
 
@@ -10,16 +10,16 @@ The automation pipeline:
 
 1. Finds Excel files in `data/input/`
 2. Processes them in chronological filename order
-3. Validates required columns and data quality
-4. Combines the monthly sales data
+3. Validates the input data
+4. Combines the monthly sales records
 5. Calculates revenue from quantity × unit price
 6. Creates summaries by category and region
 7. Exports a formatted Excel workbook
 8. Runs automated tests against the core business logic
 
-### Validation
+## Validation
 
-The current validation checks for:
+The input validation checks for:
 
 * Missing required columns
 * Empty worksheets
@@ -34,26 +34,30 @@ Invalid input stops the pipeline before the report is generated.
 
 The sample project contains three monthly workbooks:
 
+```text
 data/input/
 ├── sales_january_2026.xlsx
 ├── sales_february_2026.xlsx
 └── sales_march_2026.xlsx
+```
 
-Running the automation:
+Run the automation with:
 
 ```powershell
 python -m src.main
 ```
 
-produces:
+The program produces:
 
+```text
 data/output/sales_report.xlsx
+```
 
-The sample data contains 24 sales rows and produces total revenue of 4,690.00.
+The sample data contains **24 sales rows** and produces total revenue of **4,690.00**.
 
 ## Report
 
-The generated workbook contains three sheets:
+The generated workbook contains three sheets.
 
 ### Combined Sales
 
@@ -72,7 +76,7 @@ Contains all validated sales records, including:
 
 ### By Category
 
-Summarizes:
+Provides:
 
 * Number of orders
 * Units sold
@@ -80,13 +84,13 @@ Summarizes:
 
 ### By Region
 
-Summarizes:
+Provides:
 
 * Number of orders
 * Units sold
 * Revenue
 
-The workbook uses Excel Tables, filters, frozen headers, appropriate column widths, date formatting, and currency formatting to make the report easy to work with.
+The workbook uses Excel Tables, filters, frozen headers, column sizing, date formatting, and currency formatting.
 
 ## Project Structure
 
@@ -94,8 +98,8 @@ The workbook uses Excel Tables, filters, frozen headers, appropriate column widt
 excel-report-automation/
 │
 ├── data/
-│   ├── input/              # Monthly source Excel files
-│   └── output/             # Generated reports
+│   ├── input/              # Sample monthly Excel files
+│   └── output/             # Generated report
 │
 ├── docs/
 │   └── previews/           # Report preview images
@@ -105,7 +109,7 @@ excel-report-automation/
 ├── src/
 │   ├── __init__.py
 │   ├── main.py             # Application entry point
-│   ├── processing.py       # Core data processing and validation
+│   ├── processing.py       # Core processing and validation
 │   └── export_report.py    # Excel report generation
 │
 ├── tests/
@@ -135,11 +139,17 @@ pip install -r requirements.txt
 
 Place compatible Excel workbooks in:
 
+```text
 data/input/
+```
 
 Each workbook should contain a worksheet named:
 
+```text
 Sales
+```
+
+The workbooks should use the expected sales columns.
 
 Then run:
 
@@ -149,7 +159,9 @@ python -m src.main
 
 The generated report will be saved to:
 
+```text
 data/output/sales_report.xlsx
+```
 
 ## Testing
 
@@ -159,7 +171,7 @@ Run the automated test suite with:
 python -m pytest
 ```
 
-The tests cover the core processing logic, including:
+The test suite covers the core business logic, including:
 
 * File ordering
 * Data validation
@@ -169,21 +181,27 @@ The tests cover the core processing logic, including:
 * Summary calculations
 * Excel report generation
 
+Current test result:
+
+```text
+8 passed
+```
+
 ## Design Approach
 
 The project intentionally keeps the architecture simple.
 
 The main responsibilities are separated into:
 
-* `processing.py` — finding, reading, validating, combining, and summarizing data
+* `processing.py` — finding, reading, validating, combining, calculating, and summarizing data
 * `export_report.py` — creating and formatting the Excel workbook
 * `main.py` — coordinating the complete workflow
 
-This makes the processing functions reusable if the same business logic later needs to be connected to another input source or reporting format.
+This keeps the business logic reusable if the same type of automation later needs to support another input source or reporting format.
 
-## Possible Business Use
+## Possible Business Applications
 
-The same pattern can be adapted for practical automation tasks such as:
+The same approach can be adapted for practical automation tasks such as:
 
 * Monthly sales reporting
 * Inventory consolidation
@@ -192,11 +210,12 @@ The same pattern can be adapted for practical automation tasks such as:
 * Regional or departmental reporting
 * Recurring Excel-based management reports
 
-The input format and business rules can be adjusted to match a client's existing spreadsheets.
+The input structure and business rules can be adjusted to match a client's existing spreadsheets.
 
 ## Sample Previews
 
 Example report previews are available in:
 
+```text
 docs/previews/
-
+```
