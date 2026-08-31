@@ -6,4 +6,3 @@ __pycache__/
 
 # Generated reports can always be recreated from the source files and code.
 data/output/*.xlsx
-!data/output/sales_report.xlsx
