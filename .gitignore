@@ -1,0 +1,9 @@
+# Python creates these locally; they do not belong in version control.
+__pycache__/
+*.py[cod]
+.venv/
+.tools/
+
+# Generated reports can always be recreated from the source files and code.
+data/output/*.xlsx
+!data/output/sales_report.xlsx
