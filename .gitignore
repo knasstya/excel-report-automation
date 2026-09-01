@@ -6,3 +6,9 @@ __pycache__/
 
 # Generated reports can always be recreated from the source files and code.
 data/output/*.xlsx
+
+# Local Windows client build artifacts.
+SalesReportAutomation/
+SalesReportAutomation.zip
+SalesReportAutomation.spec
+ReportAutomation.zip

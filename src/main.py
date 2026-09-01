@@ -1,5 +1,5 @@
 """Run the complete sales report automation pipeline."""
-
+import sys
 from pathlib import Path
 
 from src.export_report import export_report
@@ -12,9 +12,22 @@ from src.processing import (
 )
 
 
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
-INPUT_DIRECTORY = PROJECT_ROOT / "data" / "input"
-OUTPUT_FILE = PROJECT_ROOT / "data" / "output" / "sales_report.xlsx"
+def get_application_root() -> Path:
+    """Return the folder containing the application."""
+    if getattr(sys, "frozen", False):
+        return Path(sys.executable).resolve().parent
+
+    return Path(__file__).resolve().parent.parent
+
+
+PROJECT_ROOT = get_application_root()
+
+if getattr(sys, "frozen", False):
+    INPUT_DIRECTORY = PROJECT_ROOT / "input"
+    OUTPUT_FILE = PROJECT_ROOT / "output" / "sales_report.xlsx"
+else:
+    INPUT_DIRECTORY = PROJECT_ROOT / "data" / "input"
+    OUTPUT_FILE = PROJECT_ROOT / "data" / "output" / "sales_report.xlsx"
 
 
 def main() -> None:
